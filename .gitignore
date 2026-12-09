@@ -1,0 +1,16 @@
+# File sementara / hasil pengecekan
+_*.js
+_check.js
+_cookies.txt
+_login.json
+
+# Gambar hasil upload dari form (jangan ikut ke repo)
+uploads/*
+!uploads/index.html
+
+# File setup akun — jangan pernah dipublish ke repo publik
+install.php
+
+# Cadangan editor
+*.bak
+*.tmp
