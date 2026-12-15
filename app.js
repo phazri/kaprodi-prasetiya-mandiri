@@ -1,5 +1,5 @@
 /* ============================================================================
-   APP.JS — mengisi landing page dari data Supabase / DEFAULT_DATA
+   APP.JS — mengisi WEBSITE PRODI dari database (id = 1)
    ========================================================================== */
 
 const ICONS = {
@@ -18,30 +18,20 @@ const ICONS = {
   flask: '<path d="M9 3h6M10 3v5l-6 11a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 8V3"/><path d="M7 14h10"/>',
   award: '<circle cx="12" cy="8" r="6"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/>',
   eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
-  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
 };
 
 function iconSvg(name, size = 24) {
-  const path = ICONS[name] || ICONS.star;
-  return `<svg width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${path}</svg>`;
+  return `<svg width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${ICONS[name] || ICONS.star}</svg>`;
 }
-
 function esc(value) {
   return String(value == null ? '' : value)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-
-function txt(id, value) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = value == null ? '' : String(value);
-}
-
-function html(id, value) {
-  const el = document.getElementById(id);
-  if (el) el.innerHTML = value;
-}
-
+function txt(id, value) { const el = document.getElementById(id); if (el) el.textContent = value == null ? '' : String(value); }
+function html(id, value) { const el = document.getElementById(id); if (el) el.innerHTML = value; }
 function deepMerge(base, extra) {
   const out = Array.isArray(base) ? [...base] : { ...base };
   if (!extra || typeof extra !== 'object') return out;
@@ -55,18 +45,10 @@ function deepMerge(base, extra) {
   });
   return out;
 }
-
-function formatTanggal(value) {
-  const d = new Date(value);
-  if (isNaN(d.getTime())) return String(value || '');
-  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
 function waLink(phone) {
   const digits = String(phone || '').replace(/\D/g, '');
   if (!digits) return '#';
-  const normalized = digits.startsWith('0') ? '62' + digits.slice(1) : digits;
-  return 'https://api.whatsapp.com/send/?phone=' + normalized;
+  return 'https://api.whatsapp.com/send/?phone=' + (digits.startsWith('0') ? '62' + digits.slice(1) : digits);
 }
 
 async function loadData() {
@@ -74,7 +56,7 @@ async function loadData() {
   if (cfg.useApi) {
     try {
       const base = (cfg.apiBase || 'api').replace(/\/$/, '');
-      const res = await fetch(base + '/get.php', { cache: 'no-store' });
+      const res = await fetch(base + '/get.php?id=1', { cache: 'no-store' });
       const json = await res.json();
       if (json && json.ok && json.data && Object.keys(json.data).length) {
         return deepMerge(window.DEFAULT_DATA, json.data);
@@ -86,201 +68,121 @@ async function loadData() {
   return window.DEFAULT_DATA;
 }
 
+function photoOrPlaceholder(url, label) {
+  return url
+    ? `<img src="${esc(url)}" alt="${esc(label)}">`
+    : `<span class="avatar-placeholder">${esc(label).slice(0, 2).toUpperCase()}</span>`;
+}
+
 function applyData(d) {
   // Header & hero
   txt('brandKampus', d.kampus);
-  txt('brandSub', d.kampusSub);
-  txt('heroEyebrow', d.kampusSub);
-  html('heroNama', `${esc(d.namaDepan)}<br><span class="gold">${esc(d.namaUtama)}</span>`);
-  txt('heroGelar', d.gelar);
-  txt('heroJabatan', d.jabatan);
-  txt('heroTagline', d.tagline ? `"${d.tagline}"` : '');
-  txt('badgeNama', d.badgeNama);
-  txt('badgeJabatan', d.badgeJabatan);
+  txt('brandSub', d.kampusSub + ' · ' + d.prodi);
+  txt('heroEyebrow', d.kampus + ' · ' + d.kampusSub);
+  txt('heroProdi', d.prodi);
+  txt('heroTagline', d.tagline);
+  txt('statTahun', d.tahunBerdiri);
+  txt('statLulusan', d.jumlahLulusan);
+  txt('statMitra', d.jumlahMitra);
+  txt('statDosen', d.jumlahDosen);
 
-  // Foto formal (kalau diisi dari admin)
-  if (d.fotoUrl) {
-    const frame = document.getElementById('photoFrame');
-    if (frame) frame.innerHTML = `<img src="${esc(d.fotoUrl)}" class="profile-img" alt="Foto formal Ketua Program Studi">`;
-  }
-
-  // Sambutan (tanpa card, satu alur vertically)
-  html('welcomeGrid', (d.welcome || []).map(w => `
-    <div class="sambutan-item reveal">
-      <div class="sambutan-label">
-        <div class="sambutan-no">${esc(w.no)}</div>
-        <h3>${esc(w.judul)}</h3>
-      </div>
-      <div class="sambutan-body"><p>${esc(w.isi)}</p></div>
-    </div>`).join(''));
-
-  // Profil & keahlian
-  txt('aboutLead', d.about.lead);
-  html('eduTimeline', (d.about.pendidikan || []).map(p => `
+  // Sejarah
+  html('sejarahTimeline', (d.sejarah || []).map(s => `
     <div class="timeline-item">
-      <div class="year">${esc(p.tahun)}</div>
-      <h4>${esc(p.judul)}</h4>
-      <p>${esc(p.keterangan)}</p>
+      <div class="year">${esc(s.tahun)}</div>
+      <h4>${esc(s.judul)}</h4>
+      <p>${esc(s.isi)}</p>
     </div>`).join(''));
-  html('expertiseChips', (d.about.keahlian || []).map(k => `<span class="chip">${esc(k)}</span>`).join(''));
-  txt('quoteText', d.about.kutipan);
-  txt('whoText', `${d.namaDepan} ${d.namaUtama}, ${d.gelar}`);
-  html('miniStats', (d.about.statistik || []).map(s => `
-    <div class="mini-stat"><b>${esc(s.nilai)}</b><span>${esc(s.label)}</span></div>`).join(''));
-  txt('experienceText', d.about.pengalaman);
 
-  // Visi, misi, roadmap
+  // Visi misi & fokus
   txt('visiText', d.visimisi.visi);
   html('misiList', (d.visimisi.misi || []).map(m => `<li>${esc(m)}</li>`).join(''));
-  txt('roadmapJudul', d.visimisi.roadmapJudul);
-  txt('roadmapSub', d.visimisi.roadmapSub);
-  html('roadmapSteps', (d.visimisi.roadmap || []).map((r, i) => `
+  txt('fokusJudul', d.visimisi.fokusJudul);
+  txt('fokusSub', d.visimisi.fokusSub);
+  html('fokusSteps', (d.visimisi.fokus || []).map((r, i) => `
     <div class="step reveal"><div class="no">${esc(r.no || i + 1)}</div><div class="th">${esc(r.tahap)}</div>
       <h4>${esc(r.judul)}</h4><p>${esc(r.isi)}</p></div>`).join(''));
 
-  // Program unggulan
-  html('programGrid', (d.program || []).map((p, i) => `
-    <div class="card prog-card reveal">
-      <div class="tag">${esc(p.tag)}</div>
-      <div class="icon-box${i === 1 ? ' gold' : ''}">${iconSvg(p.ikon)}</div>
-      <h3>${esc(p.judul)}</h3>
-      <p>${esc(p.isi)}</p>
-      <ul>${(p.poin || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+  // Output prodi
+  html('outputGrid', (d.output || []).map((o, i) => `
+    <div class="card reveal">
+      <div class="icon-box${i % 2 ? ' gold' : ''}">${iconSvg(o.ikon)}</div>
+      <h3>${esc(o.judul)}</h3>
+      <p>${esc(o.isi)}</p>
     </div>`).join(''));
 
-  // Prospek karier
-  html('karierGrid', (d.karier || []).map(k => `
-    <div class="card karier-card reveal">
-      <div class="icon-box">${iconSvg(k.ikon)}</div>
-      <h3>${esc(k.nama)}</h3>
-      <p>${esc(k.desc)}</p>
-    </div>`).join(''));
-
-  // Berita HIMKASI — tampilkan 6 dulu, sisanya lewat tombol "Muat lebih banyak"
-  window.KAPRODI_BERITA = [...(d.berita || [])].sort((a, b) => {
-    const da = new Date(a.tanggal).getTime() || 0;
-    const db = new Date(b.tanggal).getTime() || 0;
-    return db - da;
-  });
-  window.KAPRODI_NEWS_LIMIT = 6;
-  window.KAPRODI_NEWS_OFFSET = 0;
-  renderNewsBatch();
-
-  // Publikasi & penghargaan
-  txt('pubJudul', d.publikasi.judul);
-  txt('pubSub', d.publikasi.sub);
+  // Penulisan / publikasi
+  txt('penulisanJudul', d.penulisan.judul);
+  txt('penulisanSub', d.penulisan.sub);
   const pubs = [
-    ...(d.publikasi.buku || []).map(b => ({ type: 'BUKU', cls: '', ...b })),
-    ...(d.publikasi.jurnal || []).map(j => ({ type: 'JURNAL', cls: ' journal', ...j }))
+    ...(d.penulisan.buku || []).map(b => ({ type: 'BUKU', cls: '', ...b })),
+    ...(d.penulisan.jurnal || []).map(j => ({ type: 'JURNAL', cls: ' journal', ...j }))
   ];
   html('pubList', pubs.map(p => `
-    <div class="pub-item">
-      <span class="pub-type${p.cls}">${p.type}</span>
-      <div><h4>${esc(p.judul)}</h4><p>${esc(p.meta)}</p></div>
-    </div>`).join(''));
-  const awards = document.querySelector('#awardsBox');
+    <div class="pub-item"><span class="pub-type${p.cls}">${p.type}</span>
+      <div><h4>${esc(p.judul)}</h4><p>${esc(p.meta)}</p></div></div>`).join(''));
+  const awards = document.getElementById('awardsBox');
   if (awards) {
     const heading = awards.querySelector('h3');
     awards.innerHTML = '';
     if (heading) awards.appendChild(heading);
-    awards.insertAdjacentHTML('beforeend', (d.publikasi.penghargaan || []).map(a => `
+    awards.insertAdjacentHTML('beforeend', (d.penulisan.penghargaan || []).map(a => `
       <div class="award-item"><div class="yr">${esc(a.tahun)}</div>
         <p><b>${esc(a.judul)}</b>${esc(a.keterangan)}</p></div>`).join(''));
   }
 
+  // Dosen
+  html('dosenGrid', (d.dosen || []).map(g => `
+    <div class="card dosen-card reveal">
+      <div class="dosen-foto">${photoOrPlaceholder(g.foto, g.nama)}</div>
+      <h3>${esc(g.nama)}</h3>
+      <div class="dosen-gelar">${esc(g.gelar)}</div>
+      <div class="dosen-jabatan">${esc(g.jabatan)}</div>
+      <span class="chip">${esc(g.keahlian)}</span>
+    </div>`).join(''));
+
+  // Kurikulum
+  html('kurikulumList', (d.kurikulum || []).map(k => `
+    <div class="kur-item reveal">
+      <div class="kur-sem">SMT ${esc(k.semester)}</div>
+      <div><h4>${esc(k.judul)}</h4><p>${esc(k.isi)}</p></div>
+    </div>`).join(''));
+
+  // Peluang kerja
+  html('karierGrid', (d.karier || []).map(k => `
+    <div class="card karier-card reveal"><div class="icon-box">${iconSvg(k.ikon)}</div>
+      <h3>${esc(k.nama)}</h3><p>${esc(k.desc)}</p></div>`).join(''));
+
+  // Kerjasama
+  html('kerjasamaGrid', (d.kerjasama || []).map(k => `
+    <div class="card reveal"><div class="icon-box gold">${iconSvg('bank')}</div>
+      <span class="news-cat">${esc(k.jenis)}</span>
+      <h3>${esc(k.nama)}</h3><p>${esc(k.isi)}</p></div>`).join(''));
+
+  // Penelitian
+  html('penelitianList', (d.penelitian || []).map(p => `
+    <div class="pub-item reveal"><span class="pub-type">${esc(p.tahun)}</span>
+      <div><h4>${esc(p.judul)}</h4><p>${esc(p.peneliti)} — ${esc(p.isi)}</p></div></div>`).join(''));
+
+  // Layanan
+  html('layananGrid', (d.layanan || []).map(l => `
+    <div class="card reveal"><div class="icon-box">${iconSvg(l.ikon)}</div>
+      <h3>${esc(l.nama)}</h3><p>${esc(l.isi)}</p></div>`).join(''));
+
+  // Sambutan Kaprodi (bagian kecil)
+  txt('sambutanNama', d.sambutan.nama);
+  txt('sambutanGelar', d.sambutan.gelar);
+  txt('sambutanJabatan', d.sambutan.jabatan);
+  txt('sambutanIsi', d.sambutan.isi);
+  const sf = document.getElementById('sambutanFoto');
+  if (sf) sf.innerHTML = photoOrPlaceholder(d.sambutan.foto, d.sambutan.nama);
+
   // Kontak
-  txt('kontakSambutan', d.kontak.sambutan);
-  html('kontakStats', `
-    <div class="mini-stat"><b>${esc(d.kontak.jam)}</b><span>${esc(d.kontak.jamLabel)}</span></div>
-    <div class="mini-stat"><b>${esc(d.kontak.ruang)}</b><span>${esc(d.kontak.ruangLabel)}</span></div>`);
   const email = document.getElementById('kontakEmail');
   if (email) { email.textContent = d.kontak.email; email.href = 'mailto:' + d.kontak.email; }
   txt('kontakAlamat', d.kontak.alamat);
   const wa = document.getElementById('kontakWa');
   if (wa) { wa.textContent = d.kontak.wa; wa.href = waLink(d.kontak.wa); }
-
-  const socialMap = {
-    'LinkedIn': d.kontak.linkedin,
-    'Google Scholar': d.kontak.scholar,
-    'ResearchGate': d.kontak.researchgate,
-    'Scopus': d.kontak.scopus
-  };
-  document.querySelectorAll('.social').forEach(a => {
-    const label = a.textContent.trim();
-    const url = socialMap[label];
-    if (url) a.href = url;
-  });
-
-  txt('footerNama', d.footerNama);
-}
-
-function newsCardHtml(b, i) {
-  return `
-    <article class="news-card reveal">
-      <div class="news-thumb">${b.gambar
-        ? `<img src="${esc(b.gambar)}" alt="${esc(b.judul)}">`
-        : '<span class="news-placeholder">HIMKASI</span>'}</div>
-      <div class="news-body">
-        <div class="news-meta">
-          <span class="news-cat">${esc(b.kategori)}</span>
-          <span class="news-date">${esc(formatTanggal(b.tanggal))}</span>
-        </div>
-        <h3>${esc(b.judul)}</h3>
-        <p>${esc(b.ringkasan)}</p>
-        <button type="button" class="news-more" data-news-open="${i}">Baca selengkapnya →</button>
-      </div>
-    </article>`;
-}
-
-function renderNewsBatch() {
-  const semua = window.KAPRODI_BERITA || [];
-  const offset = window.KAPRODI_NEWS_OFFSET;
-  const batas = window.KAPRODI_NEWS_LIMIT;
-  const grid = document.getElementById('beritaGrid');
-  if (!grid) return;
-
-  grid.insertAdjacentHTML('beforeend', semua.slice(offset, offset + batas).map(newsCardHtml).join(''));
-  window.KAPRODI_NEWS_OFFSET = Math.min(offset + batas, semua.length);
-
-  const info = document.getElementById('beritaInfo');
-  if (info) {
-    info.textContent = `Menampilkan ${window.KAPRODI_NEWS_OFFSET} dari ${semua.length} berita`;
-    info.style.display = semua.length ? 'block' : 'none';
-  }
-  const btn = document.getElementById('beritaLainnya');
-  if (btn) btn.style.display = window.KAPRODI_NEWS_OFFSET < semua.length ? 'inline-flex' : 'none';
-
-  if (typeof window.KAPRODI_REVEAL === 'function') window.KAPRODI_REVEAL();
-}
-
-function setupNewsMore() {
-  const btn = document.getElementById('beritaLainnya');
-  if (btn) btn.addEventListener('click', renderNewsBatch);
-}
-
-function setupNewsModal() {
-  const modal = document.getElementById('newsModal');
-  if (!modal) return;
-  // Delegasi event: berita yang dimuat belakangan tetap bisa diklik
-  document.getElementById('beritaGrid').addEventListener('click', (event) => {
-    const btn = event.target.closest('[data-news-open]');
-    if (!btn) return;
-    const item = (window.KAPRODI_BERITA || [])[Number(btn.getAttribute('data-news-open'))];
-    if (!item) return;
-    document.getElementById('modalKategori').textContent = item.kategori || '';
-    document.getElementById('modalJudul').textContent = item.judul || '';
-    document.getElementById('modalTanggal').textContent = formatTanggal(item.tanggal);
-    document.getElementById('modalIsi').textContent = item.isi || '';
-    document.getElementById('modalPenulis').textContent = item.penulis || 'HIMKASI';
-    const img = document.getElementById('modalGambar');
-    if (item.gambar) { img.src = item.gambar; img.style.display = 'block'; }
-    else { img.removeAttribute('src'); img.style.display = 'none'; }
-    modal.classList.add('show');
-  });
-  const close = () => modal.classList.remove('show');
-  document.getElementById('modalClose').addEventListener('click', close);
-  modal.addEventListener('click', e => { if (e.target === modal) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 }
 
 function animateCounters() {
@@ -296,7 +198,7 @@ function animateCounters() {
       if (!match) return;
       const target = parseInt(match[1], 10);
       const suffix = match[2];
-      if (!Number.isFinite(target) || target > 999) return;
+      if (!Number.isFinite(target) || target > 9999) return;
       let start = null;
       const step = ts => {
         if (!start) start = ts;
@@ -314,8 +216,6 @@ loadData()
   .then(data => {
     applyData(data);
     if (typeof window.KAPRODI_REVEAL === 'function') window.KAPRODI_REVEAL();
-    setupNewsModal();
-    setupNewsMore();
     animateCounters();
   })
-  .catch(e => console.error('Gagal memuat data kaprodi:', e));
+  .catch(e => console.error('Gagal memuat data prodi:', e));

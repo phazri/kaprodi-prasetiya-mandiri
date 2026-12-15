@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS `kaprodi_content` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `kaprodi_content` (`id`, `data`) VALUES (1, '{}')
+INSERT INTO `kaprodi_content` (`id`, `data`) VALUES (1, '{}'), (2, '{}')
 ON DUPLICATE KEY UPDATE `id` = `id`;
 
 -- Akun yang boleh login ke halaman admin (Kaprodi + admin kampus)

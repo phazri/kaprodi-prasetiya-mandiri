@@ -1,12 +1,11 @@
 /* ============================================================================
-   KONFIGURASI FRONTEND
+   KONFIGURASI DATA — WEB RESMI PROGRAM STUDI KOMPUTERISASI AKUNTANSI
    ----------------------------------------------------------------------------
-   Web mengambil data dari api/get.php (MySQL).
-   Kalau API belum tersedia / belum dikonfigurasi, web tetap tampil memakai
-   DEFAULT_DATA di bawah ini (mode preview).
+   Baris 1 di tabel kaprodi_content  -> data website prodi (diedit Kaprodi/admin)
+   Baris 2 di tabel kaprodi_content  -> data HIMKASI (diedit role himkasi)
 
-   Seluruh teks isian memakai LOREM IPSUM sementara.
-   Identitas Kaprodi & info kampus tetap dari data asli.
+   Semua teks isian memakai LOREM IPSUM + label contoh, siap diganti lewat
+   halaman admin masing-masing.
    ========================================================================== */
 
 window.KAPRODI_CONFIG = {
@@ -14,170 +13,51 @@ window.KAPRODI_CONFIG = {
   apiBase: 'api'
 };
 
+/* ======================= DATA WEBSITE PRODI ======================= */
 window.DEFAULT_DATA = {
   kampus: 'POLITEKNIK PRASETIYA MANDIRI',
-  kampusSub: 'Kampus Utama Kota Bogor · D3 Komputerisasi Akuntansi',
+  kampusSub: 'Kampus Utama Kota Bogor',
   prodi: 'D3 Komputerisasi Akuntansi',
-  namaDepan: 'Raden Muhammad',
-  namaUtama: 'Jiddan Aziz',
-  gelar: 'S.Ak., M.Si',
-  jabatan: 'Kepala Program Studi Komputerisasi Akuntansi',
-  tagline: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-  badgeNama: 'Raden Muhammad Jiddan Aziz',
-  badgeJabatan: 'Kaprodi Komputerisasi Akuntansi',
-  fotoUrl: '',
+  tagline: 'Mencetak tenaga akuntansi yang kompeten, berintegritas, dan siap menghadapi era digital.',
+  tahunBerdiri: '2005',
+  jumlahLulusan: '1.200+',
+  jumlahMitra: '25',
+  jumlahDosen: '18',
 
-  welcome: [
-    {
-      no: '01',
-      judul: 'Sambutan Kaprodi',
-      isi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
-      ikon: 'users'
-    },
-    {
-      no: '02',
-      judul: 'Peluang dan Tantangan',
-      isi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus, nulla gravida orci a odio.',
-      ikon: 'chart'
-    },
-    {
-      no: '03',
-      judul: 'Harapan',
-      isi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta.',
-      ikon: 'target'
-    }
+  sejarah: [
+    { tahun: '2005', judul: 'Lorem ipsum dolor sit amet', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.' },
+    { tahun: '2010', judul: 'Lorem ipsum dolor sit amet', isi: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.' },
+    { tahun: '2018', judul: 'Lorem ipsum dolor sit amet', isi: 'Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra.' },
+    { tahun: '2026', judul: 'Lorem ipsum dolor sit amet', isi: 'Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit.' }
   ],
 
-  about: {
-    lead: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus quis turpis vitae libero pretium tincidunt. Nulla facilisi. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.',
-    pendidikan: [
-      { tahun: '2020', judul: 'Lorem ipsum dolor sit amet', keterangan: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' },
-      { tahun: '2014', judul: 'Lorem ipsum dolor sit amet', keterangan: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' },
-      { tahun: '2010', judul: 'Lorem ipsum dolor sit amet', keterangan: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' }
-    ],
-    keahlian: ['Sistem Informasi Akuntansi', 'Akuntansi Keuangan', 'Audit Internal', 'Perpajakan', 'ERP & Sistem ERP', 'Data Analytics', 'Excel & Business Intelligence', 'Pengendalian Internal'],
-    pengalaman: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi euismod, nunc vitae tincidunt aliquam, velit mauris tincidunt urna, non tempor libero nisl eget mauris. Aenean sit amet arcu vitae enim faucibus vehicula.',
-    kutipan: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    statistik: [
-      { nilai: '15+', label: 'Lorem ipsum' },
-      { nilai: '6', label: 'Lorem ipsum' },
-      { nilai: '20+', label: 'Lorem ipsum' }
-    ]
-  },
-
   visimisi: {
-    visi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    visi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     misi: [
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.',
+      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.',
       'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
       'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.'
     ],
-    roadmapJudul: 'Fokus Pengembangan (Roadmap)',
-    roadmapSub: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-    roadmap: [
-      { no: '1', tahap: 'TAHAP I', judul: 'Lorem ipsum', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
-      { no: '2', tahap: 'TAHAP II', judul: 'Lorem ipsum', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
-      { no: '3', tahap: 'TAHAP III', judul: 'Lorem ipsum', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
-      { no: '4', tahap: 'TAHAP IV', judul: 'Lorem ipsum', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' }
+    fokusJudul: 'Fokus Pengembangan',
+    fokusSub: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    fokus: [
+      { no: '1', tahap: 'TAHAP I', judul: 'Lorem ipsum', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' },
+      { no: '2', tahap: 'TAHAP II', judul: 'Lorem ipsum', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' },
+      { no: '3', tahap: 'TAHAP III', judul: 'Lorem ipsum', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' },
+      { no: '4', tahap: 'TAHAP IV', judul: 'Lorem ipsum', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' }
     ]
   },
 
-  program: [
-    {
-      tag: 'LOREM', ikon: 'erp', judul: 'Lorem ipsum dolor sit amet',
-      isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      poin: ['Lorem ipsum dolor sit amet', 'Consectetur adipiscing elit', 'Sed do eiusmod tempor incididunt']
-    },
-    {
-      tag: 'LOREM', ikon: 'ledger', judul: 'Lorem ipsum dolor sit amet',
-      isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      poin: ['Lorem ipsum dolor sit amet', 'Consectetur adipiscing elit', 'Sed do eiusmod tempor incididunt']
-    },
-    {
-      tag: 'LOREM', ikon: 'award', judul: 'Lorem ipsum dolor sit amet',
-      isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      poin: ['Lorem ipsum dolor sit amet', 'Consectetur adipiscing elit', 'Sed do eiusmod tempor incididunt']
-    }
+  output: [
+    { ikon: 'ledger', judul: 'Lulusan Kompeten', isi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.' },
+    { ikon: 'flask', judul: 'Riset & Pengabdian', isi: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.' },
+    { ikon: 'erp', judul: 'Inovasi Sistem Akuntansi', isi: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.' },
+    { ikon: 'award', judul: 'Prestasi Mahasiswa', isi: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.' }
   ],
 
-  karier: [
-    { nama: 'Lorem ipsum', ikon: 'ledger', desc: 'Consectetur adipiscing elit, sed do eiusmod.' },
-    { nama: 'Lorem ipsum', ikon: 'shield', desc: 'Consectetur adipiscing elit, sed do eiusmod.' },
-    { nama: 'Lorem ipsum', ikon: 'chart', desc: 'Consectetur adipiscing elit, sed do eiusmod.' },
-    { nama: 'Lorem ipsum', ikon: 'invoice', desc: 'Consectetur adipiscing elit, sed do eiusmod.' },
-    { nama: 'Lorem ipsum', ikon: 'spreadsheet', desc: 'Consectetur adipiscing elit, sed do eiusmod.' },
-    { nama: 'Lorem ipsum', ikon: 'erp', desc: 'Consectetur adipiscing elit, sed do eiusmod.' }
-  ],
-
-  berita: [
-    {
-      judul: 'Lorem ipsum dolor sit amet',
-      tanggal: '2026-11-20',
-      kategori: 'Kegiatan',
-      ringkasan: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
-      isi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
-      gambar: '',
-      penulis: 'HIMKASI'
-    },
-    {
-      judul: 'Lorem ipsum dolor sit amet',
-      tanggal: '2026-11-12',
-      kategori: 'Pengumuman',
-      ringkasan: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-      isi: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.',
-      gambar: '',
-      penulis: 'HIMKASI'
-    },
-    {
-      judul: 'Lorem ipsum dolor sit amet',
-      tanggal: '2026-11-05',
-      kategori: 'Prestasi',
-      ringkasan: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
-      isi: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus.',
-      gambar: '',
-      penulis: 'HIMKASI'
-    },
-    {
-      judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-10-28', kategori: 'Kegiatan',
-      ringkasan: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.',
-      isi: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus, nulla gravida orci a odio.',
-      gambar: '', penulis: 'HIMKASI'
-    },
-    {
-      judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-10-19', kategori: 'Pengumuman',
-      ringkasan: 'Curabitur pretium tincidunt lacus, nulla gravida orci a odio.',
-      isi: 'Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.',
-      gambar: '', penulis: 'HIMKASI'
-    },
-    {
-      judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-10-08', kategori: 'Prestasi',
-      ringkasan: 'Nullam varius, turpis et commodo pharetra, est eros bibendum elit.',
-      isi: 'Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh euismod gravida.',
-      gambar: '', penulis: 'HIMKASI'
-    },
-    {
-      judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-09-30', kategori: 'Kegiatan',
-      ringkasan: 'Integer in mauris eu nibh euismod gravida.',
-      isi: 'Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam aliquet massa et lorem.',
-      gambar: '', penulis: 'HIMKASI'
-    },
-    {
-      judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-09-21', kategori: 'Pengumuman',
-      ringkasan: 'Donec lobortis risus a elit, et aliquet massa et lorem.',
-      isi: 'Donec lobortis risus a elit. Etiam aliquet massa et lorem. Mauris dapibus lacus auctor risus. Aenean tempor ullamcorper leo.',
-      gambar: '', penulis: 'HIMKASI'
-    },
-    {
-      judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-09-10', kategori: 'Prestasi',
-      ringkasan: 'Aenean tempor ullamcorper leo, vivamus quis turpis vitae libero.',
-      isi: 'Aenean tempor ullamcorper leo. Vivamus quis turpis vitae libero pretium tincidunt. Nulla facilisi. Pellentesque habitant morbi tristique senectus.',
-      gambar: '', penulis: 'HIMKASI'
-    }
-  ],
-
-  publikasi: {
-    judul: 'Publikasi / Karya Ilmiah',
+  penulisan: {
+    judul: 'Publikasi / Penulisan',
     sub: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
     buku: [
       { judul: 'Lorem ipsum dolor sit amet', meta: 'Consectetur adipiscing elit, 2024 — ISBN 000-000-000-0' },
@@ -189,25 +69,106 @@ window.DEFAULT_DATA = {
     ],
     penghargaan: [
       { tahun: '2024', judul: 'Lorem ipsum dolor sit amet', keterangan: 'Consectetur adipiscing elit' },
-      { tahun: '2022', judul: 'Lorem ipsum dolor sit amet', keterangan: 'Consectetur adipiscing elit' },
-      { tahun: '2019', judul: 'Lorem ipsum dolor sit amet', keterangan: 'Consectetur adipiscing elit' }
+      { tahun: '2022', judul: 'Lorem ipsum dolor sit amet', keterangan: 'Consectetur adipiscing elit' }
     ]
   },
 
-  kontak: {
-    sambutan: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.',
-    jam: 'Lorem',
-    jamLabel: 'Lorem ipsum dolor',
-    ruang: 'Lorem',
-    ruangLabel: 'Lorem ipsum dolor',
-    email: 'lorem@prasetiyamandiri.ac.id',
-    alamat: 'Kampus Utama, Jl. Binamarga No. 19, Ciheulut, Baranangsiang, Bogor Timur 16143',
-    wa: '0815-1000-0034',
-    linkedin: '',
-    scholar: '',
-    researchgate: '',
-    scopus: ''
+  dosen: [
+    { nama: 'Lorem Ipsum', gelar: 'S.Ak., M.Si', jabatan: 'Dosen / Lorem', keahlian: 'Sistem Informasi Akuntansi', foto: '' },
+    { nama: 'Lorem Ipsum', gelar: 'S.E., M.Ak', jabatan: 'Dosen / Lorem', keahlian: 'Akuntansi Keuangan', foto: '' },
+    { nama: 'Lorem Ipsum', gelar: 'S.Ak., M.M', jabatan: 'Dosen / Lorem', keahlian: 'Audit & Perpajakan', foto: '' },
+    { nama: 'Lorem Ipsum', gelar: 'S.E., M.Si', jabatan: 'Dosen / Lorem', keahlian: 'Manajemen Keuangan', foto: '' },
+    { nama: 'Lorem Ipsum', gelar: 'S.Ak., M.Si', jabatan: 'Dosen / Lorem', keahlian: 'ERP & Data Analytics', foto: '' },
+    { nama: 'Lorem Ipsum', gelar: 'S.E., M.Ak', jabatan: 'Dosen / Lorem', keahlian: 'Akuntansi Manajemen', foto: '' }
+  ],
+
+  kurikulum: [
+    { semester: '1', judul: 'Lorem ipsum dolor sit amet', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.' },
+    { semester: '2', judul: 'Lorem ipsum dolor sit amet', isi: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.' },
+    { semester: '3', judul: 'Lorem ipsum dolor sit amet', isi: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.' },
+    { semester: '4', judul: 'Lorem ipsum dolor sit amet', isi: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.' },
+    { semester: '5', judul: 'Lorem ipsum dolor sit amet', isi: 'Curabitur pretium tincidunt lacus, nulla gravida orci a odio.' },
+    { semester: '6', judul: 'Lorem ipsum dolor sit amet', isi: 'Nullam varius, turpis et commodo pharetra, est eros bibendum elit.' }
+  ],
+
+  karier: [
+    { nama: 'Akuntan', ikon: 'ledger', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing.' },
+    { nama: 'Auditor', ikon: 'shield', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing.' },
+    { nama: 'Analis Keuangan', ikon: 'chart', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing.' },
+    { nama: 'Staf Perpajakan', ikon: 'invoice', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing.' },
+    { nama: 'Konsultan SIA', ikon: 'spreadsheet', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing.' },
+    { nama: 'Spesialis ERP', ikon: 'erp', desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing.' }
+  ],
+
+  kerjasama: [
+    { nama: 'Lorem Ipsum Group', jenis: 'Industri', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' },
+    { nama: 'Lorem Ipsum Bank', jenis: 'Perbankan', isi: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco.' },
+    { nama: 'Lorem Ipsum Consulting', jenis: 'Akuntansi', isi: 'Duis aute irure dolor in reprehenderit in voluptate velit.' },
+    { nama: 'Lorem Ipsum University', jenis: 'Akademik', isi: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa.' }
+  ],
+
+  penelitian: [
+    { judul: 'Lorem ipsum dolor sit amet', tahun: '2025', peneliti: 'Lorem Ipsum, dkk', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.' },
+    { judul: 'Lorem ipsum dolor sit amet', tahun: '2024', peneliti: 'Lorem Ipsum, dkk', isi: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.' },
+    { judul: 'Lorem ipsum dolor sit amet', tahun: '2023', peneliti: 'Lorem Ipsum, dkk', isi: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.' }
+  ],
+
+  layanan: [
+    { nama: 'Lorem Ipsum', ikon: 'users', isi: 'Consectetur adipiscing elit, sed do eiusmod tempor incididunt.' },
+    { nama: 'Lorem Ipsum', ikon: 'ledger', isi: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco.' },
+    { nama: 'Lorem Ipsum', ikon: 'bank', isi: 'Duis aute irure dolor in reprehenderit in voluptate velit esse.' },
+    { nama: 'Lorem Ipsum', ikon: 'award', isi: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa.' }
+  ],
+
+  sambutan: {
+    nama: 'Raden Muhammad Jiddan Aziz',
+    gelar: 'S.Ak., M.Si',
+    jabatan: 'Kepala Program Studi Komputerisasi Akuntansi',
+    isi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+    foto: ''
   },
 
-  footerNama: 'Raden Muhammad Jiddan Aziz, S.Ak., M.Si'
+  kontak: {
+    email: 'komputerisasiakuntansi@prasetiyamandiri.ac.id',
+    alamat: 'Kampus Utama, Jl. Binamarga No. 19, Ciheulut, Baranangsiang, Bogor Timur 16143',
+    wa: '0815-1000-0034'
+  }
+};
+
+/* ======================= DATA WEB HIMKASI ======================= */
+window.DEFAULT_HIMKASI = {
+  nama: 'HIMKASI',
+  namaLengkap: 'Himpunan Komputerisasi Akuntansi',
+  prodi: 'D3 Komputerisasi Akuntansi',
+  kampus: 'Politeknik Prasetiya Mandiri',
+  tagline: 'Wadah aspirasi, kreativitas, dan pengembangan mahasiswa Komputerisasi Akuntansi.',
+  deskripsi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+  visi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+  misi: [
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    'Ut enim ad minim veniam, quis nostrud exercitation ullamco.',
+    'Duis aute irure dolor in reprehenderit in voluptate velit.'
+  ],
+  pengurus: [
+    { nama: 'Lorem Ipsum', jabatan: 'Ketua', foto: '' },
+    { nama: 'Lorem Ipsum', jabatan: 'Wakil Ketua', foto: '' },
+    { nama: 'Lorem Ipsum', jabatan: 'Sekretaris', foto: '' },
+    { nama: 'Lorem Ipsum', jabatan: 'Bendahara', foto: '' }
+  ],
+  berita: [
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-11-20', kategori: 'Kegiatan', ringkasan: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.', isi: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.', gambar: '', penulis: 'HIMKASI' },
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-11-12', kategori: 'Pengumuman', ringkasan: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.', isi: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor.', gambar: '', penulis: 'HIMKASI' },
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-11-05', kategori: 'Prestasi', ringkasan: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.', isi: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.', gambar: '', penulis: 'HIMKASI' },
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-10-28', kategori: 'Kegiatan', ringkasan: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.', isi: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', gambar: '', penulis: 'HIMKASI' },
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-10-19', kategori: 'Pengumuman', ringkasan: 'Curabitur pretium tincidunt lacus, nulla gravida orci a odio.', isi: 'Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra.', gambar: '', penulis: 'HIMKASI' },
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-10-08', kategori: 'Prestasi', ringkasan: 'Nullam varius, turpis et commodo pharetra, est eros bibendum elit.', isi: 'Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.', gambar: '', penulis: 'HIMKASI' },
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-09-30', kategori: 'Kegiatan', ringkasan: 'Integer in mauris eu nibh euismod gravida.', isi: 'Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula.', gambar: '', penulis: 'HIMKASI' },
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-09-21', kategori: 'Pengumuman', ringkasan: 'Donec lobortis risus a elit, et aliquet massa et lorem.', isi: 'Donec lobortis risus a elit. Etiam aliquet massa et lorem. Mauris dapibus lacus auctor risus.', gambar: '', penulis: 'HIMKASI' },
+    { judul: 'Lorem ipsum dolor sit amet', tanggal: '2026-09-10', kategori: 'Prestasi', ringkasan: 'Aenean tempor ullamcorper leo, vivamus quis turpis vitae libero.', isi: 'Aenean tempor ullamcorper leo. Vivamus quis turpis vitae libero pretium tincidunt.', gambar: '', penulis: 'HIMKASI' }
+  ],
+  kontak: {
+    email: 'himkasi@prasetiyamandiri.ac.id',
+    instagram: '',
+    whatsapp: '0815-1000-0034'
+  }
 };
