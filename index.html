@@ -37,10 +37,25 @@
     .brand-text b { display: block; font-size: 14px; color: var(--navy); line-height: 1.2; }
     .brand-text span { display: block; font-size: 11px; color: var(--muted); }
     .nav-links { display: flex; align-items: center; gap: 18px; list-style: none; flex-wrap: wrap; }
-    .nav-links a { font-size: 12.5px; font-weight: 700; color: var(--muted); transition: color .2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+    .nav-links > li { position: relative; }
+    .nav-links a, .sub-toggle { font-size: 12.5px; font-weight: 700; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active, .has-sub:hover .sub-toggle, .has-sub:focus-within .sub-toggle { color: var(--blue); }
     .nav-links a.himkasi { background: var(--navy); color: var(--gold); padding: 9px 14px; border-radius: 9px; }
     .nav-links a.himkasi:hover { background: var(--blue); color: #fff; }
+    .sub-toggle { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; cursor: pointer; font-family: inherit; padding: 0; }
+    .caret { font-size: 9px; transition: transform .2s; }
+    .has-sub:hover .caret, .has-sub.open .caret { transform: rotate(180deg); }
+    .submenu {
+      position: absolute; top: calc(100% + 16px); left: 0; z-index: 60;
+      min-width: 210px; background: #fff; border: 1px solid var(--line);
+      border-top: 3px solid var(--gold); border-radius: 12px;
+      box-shadow: 0 20px 45px rgba(7,1,95,.16); padding: 8px;
+      display: none; flex-direction: column; gap: 2px;
+    }
+    .submenu::before { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+    .has-sub:hover .submenu, .has-sub:focus-within .submenu, .has-sub.open .submenu { display: flex; }
+    .submenu a { display: block; padding: 9px 12px; border-radius: 8px; white-space: nowrap; }
+    .submenu a:hover { background: var(--gold-soft); color: var(--navy); }
     .menu-toggle { display: none; border: 0; background: transparent; cursor: pointer; width: 42px; height: 42px; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; }
     .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--navy); margin: 4px 0; }
 
@@ -173,6 +188,9 @@
       .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 24px 20px; }
       .nav-links.open { display: flex; }
       .nav-links a { padding: 11px 0; border-bottom: 1px solid var(--line); }
+      .sub-toggle { width: 100%; padding: 11px 0; border-bottom: 1px solid var(--line); justify-content: space-between; }
+      .submenu { position: static; display: none; min-width: 0; box-shadow: none; border: 0; border-left: 3px solid var(--gold); border-radius: 0; padding: 4px 0 4px 14px; }
+      .submenu a { border-bottom: 0 !important; padding: 8px 0 !important; }
       .menu-toggle { display: flex; }
       .grid-3, .grid-2, .steps, .kontak-wrap, .sambutan-box { grid-template-columns: 1fr; }
       .sambutan-foto { width: 160px; height: 190px; }
@@ -188,19 +206,32 @@
     <div class="container nav">
       <a href="#top" class="brand">
         <img src="logo-prasetiya.png" alt="Logo Politeknik Prasetiya Mandiri" />
-        <div class="brand-text"><b id="brandKampus">POLITEKNIK PRASETIYA MANDIRI</b><span id="brandSub">Kampus Utama Kota Bogor · D3 Komputerisasi Akuntansi</span></div>
+        <div class="brand-text"><b id="brandKampus">POLITEKNIK PRASETIYA MANDIRI</b><span id="brandSub">D3 Komputerisasi Akuntansi</span></div>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Buka menu"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#sejarah">Sejarah</a></li>
         <li><a href="#profil">Profil</a></li>
-        <li><a href="#output">Output</a></li>
-        <li><a href="#dosen">Dosen</a></li>
-        <li><a href="#kurikulum">Kurikulum</a></li>
-        <li><a href="#karier">Peluang Kerja</a></li>
-        <li><a href="#kerjasama">Kerjasama</a></li>
-        <li><a href="#penelitian">Penelitian</a></li>
-        <li><a href="#layanan">Layanan</a></li>
+        <li class="has-sub">
+          <button class="sub-toggle" type="button" aria-expanded="false">Akademik <span class="caret">▼</span></button>
+          <ul class="submenu">
+            <li><a href="#output">Output Prodi</a></li>
+            <li><a href="#dosen">Dosen</a></li>
+            <li><a href="#kurikulum">Kurikulum</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <button class="sub-toggle" type="button" aria-expanded="false">Prodi <span class="caret">▼</span></button>
+          <ul class="submenu">
+            <li><a href="#penulisan">Penulisan</a></li>
+            <li><a href="#karier">Peluang Kerja</a></li>
+            <li><a href="#kerjasama">Kerjasama</a></li>
+            <li><a href="#penelitian">Penelitian</a></li>
+            <li><a href="#sambutan">Sambutan Kaprodi</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </li>
         <li><a href="himkasi/" class="himkasi">HIMKASI ↗</a></li>
       </ul>
     </div>
@@ -354,6 +385,17 @@
   <script>
     document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'));
     document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+    document.querySelectorAll('.sub-toggle').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const parent = btn.parentElement;
+        const isOpen = parent.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        document.querySelectorAll('.has-sub').forEach(other => {
+          if (other !== parent) { other.classList.remove('open'); other.querySelector('.sub-toggle').setAttribute('aria-expanded','false'); }
+        });
+      });
+    });
     const revealEls = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
     revealEls.forEach(el => io.observe(el));

@@ -77,7 +77,7 @@ function photoOrPlaceholder(url, label) {
 function applyData(d) {
   // Header & hero
   txt('brandKampus', d.kampus);
-  txt('brandSub', d.kampusSub + ' · ' + d.prodi);
+  txt('brandSub', d.prodi);
   txt('heroEyebrow', d.kampus + ' · ' + d.kampusSub);
   txt('heroProdi', d.prodi);
   txt('heroTagline', d.tagline);
